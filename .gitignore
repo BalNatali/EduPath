@@ -1,0 +1,42 @@
+# Java / Maven
+/target/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+
+# Frontend dependencies and build
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Local uploaded materials
+/uploads/*
+!/uploads/**/.gitkeep
+
+# Local archives and backups
+/_archive/
+/.backup*/
+/backup-*/
+**/*.backup*
+**/*.bak*
+**/*.before-*
+
+# Environment files
+.env
+.env.*
+!/frontend/.env.example
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+**/*.before_*
+
+# Резервные копии и временные файлы
+*.before-*
+*.bak
+.DS_Store
+.env

@@ -1,0 +1,9 @@
+
+### Создаю первый раздел курсов
+POST http://localhost:8080/api/course-sections
+Content-Type: application/json
+
+{
+  "name": "Программирование",
+  "description": "Курсы по программированию и созданию проектов"
+}

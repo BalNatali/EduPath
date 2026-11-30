@@ -1,0 +1,11 @@
+
+### Регистрация тестового аккаунта родителя
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Тестовый Родитель",
+  "email": "parent.test@example.com",
+  "password": "TestPass2026!",
+  "role": "PARENT"
+}

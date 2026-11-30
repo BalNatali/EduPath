@@ -1,0 +1,1752 @@
+/* Основная оболочка панели обучения */
+.admin-user-learning {
+    --learning-primary: #5267d8;
+    --learning-primary-dark: #4053bf;
+    --learning-primary-light: #eef0ff;
+    --learning-text: #252944;
+    --learning-muted: #777e96;
+    --learning-border: #e7e9f2;
+    --learning-surface: #ffffff;
+    --learning-background: #f7f8fc;
+    --learning-success: #198765;
+    --learning-danger: #c94e5b;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--learning-text);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.admin-user-learning *,
+.admin-user-learning *::before,
+.admin-user-learning *::after {
+    box-sizing: border-box;
+}
+
+.admin-user-learning button,
+.admin-user-learning input,
+.admin-user-learning textarea,
+.admin-user-learning select {
+    font: inherit;
+}
+
+.admin-user-learning button {
+    cursor: pointer;
+    transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease,
+            color 0.18s ease,
+            box-shadow 0.18s ease,
+            transform 0.18s ease;
+}
+
+.admin-user-learning button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.admin-user-learning button:focus-visible,
+.admin-user-learning input:focus-visible,
+.admin-user-learning textarea:focus-visible,
+.admin-user-learning select:focus-visible {
+    outline: 3px solid rgba(82, 103, 216, 0.24);
+    outline-offset: 2px;
+}
+
+.admin-user-learning h2,
+.admin-user-learning h3,
+.admin-user-learning h4,
+.admin-user-learning p {
+    margin-top: 0;
+}
+
+.admin-user-learning h2,
+.admin-user-learning h3,
+.admin-user-learning h4 {
+    color: var(--learning-text);
+    line-height: 1.3;
+}
+
+.admin-user-learning p {
+    color: var(--learning-muted);
+    line-height: 1.55;
+}
+
+.admin-user-learning button:not(.learning-calendar-event):hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+/* Заголовок */
+.admin-user-learning-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.admin-user-learning-header h2 {
+    margin-bottom: 7px;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.admin-user-learning-header p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.admin-user-learning-header > button {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--learning-border);
+    border-radius: 12px;
+    background: white;
+    color: var(--learning-text);
+    font-weight: 600;
+}
+
+.admin-user-learning-header > button:hover {
+    border-color: var(--learning-primary);
+    color: var(--learning-primary);
+}
+
+/* Сообщения */
+.admin-user-learning-message {
+    margin: 0 0 20px;
+    padding: 13px 16px;
+    border: 1px solid #dfe4ff;
+    border-radius: 12px;
+    background: #f2f4ff;
+    color: #4554ae;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Переключение разделов */
+.admin-user-learning-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+    padding: 6px;
+    border: 1px solid var(--learning-border);
+    border-radius: 15px;
+    background: #f1f2f8;
+}
+
+.admin-user-learning-tabs button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--learning-muted);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.admin-user-learning-tabs button.active {
+    background: white;
+    color: var(--learning-primary);
+    box-shadow: 0 2px 8px rgba(31, 40, 85, 0.08);
+}
+
+/* Общие кнопки */
+.admin-user-learning .learning-calendar-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 17px;
+    border: 1px solid var(--learning-primary);
+    border-radius: 12px;
+    background: var(--learning-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.admin-user-learning .learning-calendar-primary:hover:not(:disabled) {
+    border-color: var(--learning-primary-dark);
+    background: var(--learning-primary-dark);
+    box-shadow: 0 5px 15px rgba(82, 103, 216, 0.2);
+}
+
+.admin-user-learning .learning-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 17px;
+    border: 1px solid var(--learning-border);
+    border-radius: 11px;
+    background: white;
+    color: var(--learning-text);
+    font-weight: 650;
+}
+
+.admin-user-learning .learning-secondary-button:hover:not(:disabled) {
+    border-color: #c9cde0;
+    background: #f8f9fc;
+}
+
+/* Доступы к курсам */
+.learning-access-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.learning-access-toolbar h3 {
+    margin-bottom: 6px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.learning-access-toolbar p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.learning-access-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.learning-access-filters > input {
+    width: 100%;
+    min-width: 150px;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid var(--learning-border);
+    border-radius: 12px;
+    background: white;
+    color: var(--learning-text);
+}
+
+.learning-access-filters > input::placeholder {
+    color: #9ca1b4;
+}
+
+.learning-access-filter-switch {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--learning-border);
+    border-radius: 12px;
+    background: #f5f6fa;
+}
+
+.learning-access-filter-switch button {
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--learning-muted);
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.learning-access-filter-switch button.active {
+    background: white;
+    color: var(--learning-primary);
+    box-shadow: 0 2px 5px rgba(30, 35, 70, 0.08);
+}
+
+.admin-user-learning-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-user-learning-list > article {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--learning-border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(30, 38, 80, 0.025);
+}
+
+.admin-user-learning-list > article.learning-access-disabled {
+    background: #fafafd;
+}
+
+.learning-access-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.learning-access-card-heading > strong {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.learning-access-status {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.learning-access-status.is-open {
+    background: #e9f8f1;
+    color: #198765;
+}
+
+.learning-access-status.is-closed {
+    background: #f1f1f5;
+    color: #777d90;
+}
+
+.admin-user-learning-list > article > p {
+    margin-bottom: 9px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.learning-access-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 1px solid #eff0f5;
+}
+
+.learning-access-actions button {
+    min-height: 37px;
+    padding: 8px 11px;
+    border: 1px solid var(--learning-border);
+    border-radius: 9px;
+    background: white;
+    color: var(--learning-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.learning-access-actions button:hover:not(:disabled) {
+    border-color: var(--learning-primary);
+    color: var(--learning-primary);
+}
+
+.learning-access-actions button:last-child {
+    border-color: #f1d9dc;
+    color: var(--learning-danger);
+}
+
+.learning-access-actions button:last-child:hover:not(:disabled) {
+    border-color: var(--learning-danger);
+    background: #fff5f6;
+}
+
+.learning-access-disabled .learning-access-actions button:last-child {
+    border-color: #cce9dd;
+    color: var(--learning-success);
+}
+
+.learning-access-disabled .learning-access-actions button:last-child:hover:not(:disabled) {
+    border-color: var(--learning-success);
+    background: #effaf5;
+}
+
+/* Пустое состояние */
+.learning-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px 20px;
+    border: 1px dashed #dce0ed;
+    border-radius: 18px;
+    background: #fbfbfe;
+    text-align: center;
+}
+
+.learning-empty-state > span {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    background: var(--learning-primary-light);
+    color: var(--learning-primary);
+    font-size: 24px;
+}
+
+.learning-empty-state > strong {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.learning-empty-state > p {
+    max-width: 440px;
+    margin-bottom: 17px;
+    font-size: 13px;
+}
+
+.learning-empty-state > button {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid var(--learning-primary);
+    border-radius: 10px;
+    background: var(--learning-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Поисковый компонент */
+.learning-search-picker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+}
+
+.learning-search-picker > label,
+.learning-modal-form > label,
+.learning-event-form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: #41465f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.learning-search-picker input,
+.learning-modal-form input,
+.learning-modal-form textarea,
+.learning-event-form input,
+.learning-event-form textarea,
+.learning-event-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #dfe2ed;
+    border-radius: 11px;
+    outline: none;
+    background: #fff;
+    color: var(--learning-text);
+    font-size: 14px;
+    font-weight: 400;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.learning-search-picker input:focus,
+.learning-modal-form input:focus,
+.learning-modal-form textarea:focus,
+.learning-event-form input:focus,
+.learning-event-form textarea:focus,
+.learning-event-form select:focus {
+    border-color: var(--learning-primary);
+    box-shadow: 0 0 0 3px rgba(82, 103, 216, 0.1);
+}
+
+.learning-search-picker input:disabled {
+    background: #f4f5f9;
+    color: #989db0;
+    cursor: not-allowed;
+}
+
+.learning-search-picker input::placeholder,
+.learning-modal-form input::placeholder,
+.learning-modal-form textarea::placeholder,
+.learning-event-form input::placeholder,
+.learning-event-form textarea::placeholder {
+    color: #9da2b5;
+}
+
+.learning-search-results {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    max-height: 270px;
+    padding: 7px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--learning-border);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 28px rgba(34, 41, 85, 0.1);
+    scrollbar-width: thin;
+    scrollbar-color: #c6cbe0 transparent;
+}
+
+.learning-search-results::-webkit-scrollbar {
+    width: 7px;
+}
+
+.learning-search-results::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c6cbe0;
+}
+
+.learning-search-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: white;
+    color: var(--learning-text);
+    text-align: left;
+}
+
+.learning-search-result:hover {
+    border-color: #e0e4ff;
+    background: #f5f6ff;
+}
+
+.learning-search-result strong {
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.learning-search-result > span,
+.learning-search-result small {
+    color: var(--learning-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.learning-search-status {
+    padding: 12px;
+    color: var(--learning-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.learning-search-status strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--learning-text);
+}
+
+.learning-search-status p {
+    margin: 5px 0 10px;
+    font-size: 12px;
+}
+
+.learning-search-status button {
+    min-height: 36px;
+    padding: 8px 11px;
+    border: 1px solid #dfe3ff;
+    border-radius: 9px;
+    background: var(--learning-primary-light);
+    color: var(--learning-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.learning-search-error {
+    color: var(--learning-danger);
+}
+
+.learning-search-clear,
+.learning-search-dismiss {
+    align-self: flex-start;
+    width: fit-content;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--learning-primary);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.learning-search-dismiss:hover,
+.learning-search-clear:hover {
+    color: var(--learning-primary-dark);
+    text-decoration: underline;
+}
+
+/* Модальные окна */
+.learning-modal-backdrop {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(25, 29, 53, 0.52);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: learning-fade-in 0.16s ease-out;
+}
+
+.learning-modal {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: min(88vh, 850px);
+    padding: 25px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(19, 25, 63, 0.24);
+    animation: learning-modal-in 0.2s ease-out;
+}
+
+.learning-modal.learning-modal-wide {
+    width: min(100%, 760px);
+}
+
+.learning-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.learning-modal-header > div > span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--learning-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.learning-modal-header h3 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 780;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
+}
+
+.admin-user-learning .learning-editor-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    padding: 0;
+    border: 1px solid var(--learning-border);
+    border-radius: 11px;
+    background: #f8f9fc;
+    color: #777e96;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.admin-user-learning .learning-editor-close:hover {
+    border-color: #f0d9dd;
+    background: #fff2f4;
+    color: var(--learning-danger);
+}
+
+.admin-user-learning .learning-modal-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.learning-modal-form > label {
+    width: 100%;
+}
+
+.learning-modal-form textarea,
+.learning-event-form textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.learning-modal-form .learning-event-form-actions {
+    margin-top: 3px;
+    padding-top: 17px;
+    border-top: 1px solid #eff0f5;
+}
+
+.learning-event-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.learning-event-form-actions button {
+    flex-shrink: 0;
+}
+
+/* Расписание */
+.learning-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.learning-calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.learning-calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.learning-calendar-navigation button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--learning-border);
+    border-radius: 10px;
+    background: white;
+    color: var(--learning-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.learning-calendar-navigation button:first-child,
+.learning-calendar-navigation button:last-child {
+    font-size: 22px;
+}
+
+.learning-calendar-navigation button:hover {
+    border-color: var(--learning-primary);
+    color: var(--learning-primary);
+}
+
+.learning-calendar-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+.learning-calendar-view-switch {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--learning-border);
+    border-radius: 11px;
+    background: #f4f5fa;
+}
+
+.learning-calendar-view-switch button {
+    min-height: 32px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--learning-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.learning-calendar-view-switch button.active {
+    background: white;
+    color: var(--learning-primary);
+    box-shadow: 0 2px 5px rgba(30, 35, 70, 0.08);
+}
+
+.learning-calendar-summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 17px 19px;
+    border: 1px solid var(--learning-border);
+    border-radius: 15px;
+    background: white;
+}
+
+.learning-calendar-summary > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.learning-calendar-summary-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: var(--learning-primary-light);
+    color: var(--learning-primary);
+    font-size: 19px;
+}
+
+.learning-calendar-summary > div > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.learning-calendar-summary strong {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.learning-calendar-summary > div > div > span {
+    color: var(--learning-muted);
+    font-size: 11px;
+}
+
+.learning-calendar-summary > button {
+    margin-left: auto;
+}
+
+/* Поверхность календаря */
+.learning-calendar-surface {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--learning-border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 3px 14px rgba(30, 38, 80, 0.025);
+}
+
+/* Месячный календарь */
+.learning-month-calendar {
+    width: 100%;
+    min-width: 0;
+}
+
+.learning-weekday-row,
+.learning-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.learning-weekday-row {
+    margin-bottom: 9px;
+}
+
+.learning-weekday-row > div {
+    padding: 7px 2px;
+    color: var(--learning-muted);
+    font-size: 11px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.learning-month-grid {
+    gap: 5px;
+}
+
+.learning-calendar-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid #eceef5;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--learning-text);
+    text-align: left;
+}
+
+.learning-calendar-cell:hover {
+    border-color: #cbd1ff;
+    background: #fafaff;
+}
+
+.learning-calendar-cell.outside-month {
+    background: #fafafd;
+    color: #a8adbd;
+}
+
+.learning-calendar-cell.is-today {
+    border-color: #b7c0ff;
+    background: #f6f7ff;
+}
+
+.learning-calendar-cell.is-selected {
+    border-color: var(--learning-primary);
+    box-shadow: inset 0 0 0 1px var(--learning-primary);
+}
+
+.learning-calendar-day-number {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.learning-calendar-cell.is-today .learning-calendar-day-number {
+    background: var(--learning-primary);
+    color: white;
+}
+
+.learning-calendar-cell-events {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.learning-calendar-event {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid #e1e5ff;
+    border-radius: 8px;
+    background: #f1f3ff;
+    color: #4d5fc3;
+    text-align: left;
+}
+
+.learning-calendar-event:hover {
+    border-color: #bdc7ff;
+    background: #e8ebff;
+}
+
+.learning-calendar-event-time {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.learning-calendar-event-title {
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.learning-calendar-event.compact {
+    display: block;
+    padding: 4px 5px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 5px;
+    font-size: 10px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.learning-calendar-event.compact .learning-calendar-event-time {
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+.learning-calendar-event.compact .learning-calendar-event-title {
+    display: inline;
+    font-size: 10px;
+}
+
+.learning-calendar-more {
+    padding-left: 4px;
+    color: var(--learning-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.learning-calendar-event-count {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    color: var(--learning-muted);
+    font-size: 10px;
+}
+
+/* Недельный календарь */
+.learning-week-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+
+.learning-week-column {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    min-height: 210px;
+    padding: 9px;
+    border: 1px solid #eceef5;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.learning-week-column.is-today {
+    border-color: #c6cdff;
+    background: #fafaff;
+}
+
+.learning-week-column.is-selected {
+    box-shadow: inset 0 0 0 1px var(--learning-primary);
+}
+
+.learning-week-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 4px 0 10px;
+    border: 0;
+    border-bottom: 1px solid #eff0f5;
+    background: transparent;
+    color: var(--learning-text);
+}
+
+.learning-week-heading > span {
+    color: var(--learning-muted);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.learning-week-heading > strong {
+    font-size: 19px;
+}
+
+.learning-week-heading > small {
+    color: var(--learning-muted);
+    font-size: 9px;
+    text-align: center;
+}
+
+.learning-week-add {
+    width: 100%;
+    padding: 7px 3px;
+    border: 1px dashed #d9def6;
+    border-radius: 7px;
+    background: #fafaff;
+    color: var(--learning-primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.learning-week-add:hover {
+    border-color: var(--learning-primary);
+    background: var(--learning-primary-light);
+}
+
+.learning-week-events {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* Дневной календарь */
+.learning-day-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.learning-day-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--learning-border);
+}
+
+.learning-day-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.learning-day-heading > div > span {
+    color: var(--learning-muted);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.learning-day-heading > div > strong {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--learning-primary-light);
+    color: var(--learning-primary);
+    font-size: 22px;
+}
+
+.learning-day-heading > div > small {
+    color: var(--learning-muted);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.learning-day-heading > button {
+    min-height: 39px;
+    padding: 9px 12px;
+    border: 1px solid var(--learning-border);
+    border-radius: 10px;
+    background: white;
+    color: var(--learning-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.learning-day-timeline {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.learning-day-hour {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    min-height: 62px;
+}
+
+.learning-day-hour-label {
+    padding: 12px 9px 0 0;
+    color: var(--learning-muted);
+    font-size: 11px;
+    text-align: right;
+}
+
+.learning-day-hour-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 7px 0 7px 12px;
+    border-top: 1px solid #eff0f5;
+}
+
+.learning-day-slot-add {
+    position: absolute;
+    top: 7px;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid #e5e8f5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--learning-primary);
+    font-size: 18px;
+    opacity: 0;
+}
+
+.learning-day-hour:hover .learning-day-slot-add,
+.learning-day-slot-add:focus-visible {
+    opacity: 1;
+}
+
+.learning-day-untimed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--learning-border);
+    border-radius: 12px;
+    background: #fafbfe;
+}
+
+.learning-day-untimed h4 {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+/* Выбранная дата */
+.learning-selected-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 20px;
+    border: 1px solid var(--learning-border);
+    border-radius: 15px;
+    background: white;
+}
+
+.learning-selected-date > div > span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--learning-muted);
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.learning-selected-date h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+.learning-selected-date > button {
+    min-height: 39px;
+    padding: 9px 13px;
+    border: 1px solid #dfe3ff;
+    border-radius: 10px;
+    background: #f5f6ff;
+    color: var(--learning-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Список событий */
+.learning-upcoming {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.learning-upcoming-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.learning-upcoming-heading > div > span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--learning-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.learning-upcoming-heading h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.learning-upcoming-count {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: var(--learning-primary-light);
+    color: var(--learning-primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.learning-upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.learning-upcoming-card {
+    display: grid;
+    grid-template-columns: 4px minmax(78px, auto) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--learning-border);
+    border-radius: 14px;
+    background: white;
+}
+
+.learning-upcoming-marker {
+    align-self: stretch;
+    min-height: 40px;
+    border-radius: 5px;
+    background: var(--learning-primary);
+}
+
+.learning-upcoming-time {
+    padding-top: 2px;
+    color: var(--learning-primary);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.learning-upcoming-content {
+    min-width: 0;
+}
+
+.learning-upcoming-content > strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.learning-upcoming-content > p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.learning-upcoming-card > button {
+    min-height: 35px;
+    padding: 8px 10px;
+    border: 1px solid var(--learning-border);
+    border-radius: 9px;
+    background: white;
+    color: var(--learning-text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.learning-upcoming-card > button:hover {
+    border-color: var(--learning-primary);
+    color: var(--learning-primary);
+}
+
+/* Форма события */
+.learning-event-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    min-width: 0;
+}
+
+.learning-event-form .learning-field-wide {
+    grid-column: 1 / -1;
+}
+
+.learning-optional-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--learning-border);
+    border-radius: 14px;
+    background: #fafbff;
+}
+
+.learning-optional-fields h4 {
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+.learning-link-hint {
+    margin: 0;
+    font-size: 12px;
+}
+
+.learning-optional-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    min-width: 0;
+}
+
+.learning-optional-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.learning-event-form .learning-event-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+    padding-top: 18px;
+    border-top: 1px solid var(--learning-border);
+}
+
+/* Анимации */
+@keyframes learning-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes learning-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Планшеты */
+@media (max-width: 1100px) {
+    .admin-user-learning-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .learning-calendar-cell {
+        min-height: 83px;
+        padding: 6px;
+    }
+
+    .learning-calendar-surface {
+        padding: 13px;
+    }
+
+    .learning-week-calendar {
+        gap: 5px;
+    }
+
+    .learning-week-column {
+        padding: 6px;
+    }
+
+    .learning-week-heading > small {
+        display: none;
+    }
+
+    .learning-calendar-event.compact .learning-calendar-event-time {
+        display: none;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 760px) {
+    .admin-user-learning-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .admin-user-learning-header > button {
+        width: 100%;
+    }
+
+    .admin-user-learning-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-user-learning-tabs button {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+
+    .learning-access-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .learning-access-toolbar > button {
+        width: 100%;
+    }
+
+    .learning-access-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .learning-access-filter-switch {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .learning-access-filter-switch button {
+        padding: 7px 4px;
+        font-size: 11px;
+    }
+
+    .learning-access-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .learning-calendar-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .learning-calendar-title {
+        order: -1;
+        font-size: 18px;
+    }
+
+    .learning-calendar-navigation,
+    .learning-calendar-view-switch {
+        width: 100%;
+    }
+
+    .learning-calendar-navigation button {
+        flex: 1;
+    }
+
+    .learning-calendar-view-switch button {
+        flex: 1;
+    }
+
+    .learning-calendar-summary {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .learning-calendar-summary > div {
+        flex: 1 1 130px;
+    }
+
+    .learning-calendar-summary > button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .learning-calendar-surface {
+        padding: 8px;
+        overflow-x: auto;
+    }
+
+    .learning-month-calendar {
+        min-width: 510px;
+    }
+
+    .learning-calendar-cell {
+        min-height: 72px;
+    }
+
+    .learning-week-calendar {
+        grid-template-columns: repeat(7, minmax(110px, 1fr));
+        min-width: 800px;
+    }
+
+    .learning-calendar-surface.view-week {
+        overflow-x: auto;
+    }
+
+    .learning-week-column {
+        min-height: 180px;
+    }
+
+    .learning-day-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .learning-day-heading > button {
+        width: 100%;
+    }
+
+    .learning-day-heading > div {
+        flex-wrap: wrap;
+    }
+
+    .learning-day-heading > div > small {
+        width: 100%;
+    }
+
+    .learning-selected-date {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .learning-selected-date > button {
+        width: 100%;
+    }
+
+    .learning-upcoming-card {
+        grid-template-columns: 4px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .learning-upcoming-marker {
+        grid-row: 1 / span 3;
+    }
+
+    .learning-upcoming-time {
+        grid-column: 2;
+    }
+
+    .learning-upcoming-content {
+        grid-column: 2;
+    }
+
+    .learning-upcoming-card > button {
+        grid-column: 2;
+        width: 100%;
+    }
+
+    .learning-event-form,
+    .learning-optional-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .learning-optional-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .learning-modal-backdrop {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .learning-modal,
+    .learning-modal.learning-modal-wide {
+        width: 100%;
+        max-height: 92vh;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .learning-modal-header h3 {
+        font-size: 20px;
+    }
+
+    .learning-event-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .learning-event-form-actions button {
+        width: 100%;
+    }
+}
+
+/* Узкие экраны */
+@media (max-width: 420px) {
+    .admin-user-learning-header h2 {
+        font-size: 22px;
+    }
+
+    .admin-user-learning-list > article {
+        padding: 15px;
+    }
+
+    .learning-access-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .learning-access-actions button {
+        width: 100%;
+    }
+
+    .learning-calendar-summary {
+        padding: 13px;
+    }
+
+    .learning-calendar-summary > div {
+        flex-basis: 100%;
+    }
+
+    .learning-calendar-surface {
+        padding: 5px;
+    }
+
+    .learning-month-calendar {
+        min-width: 465px;
+    }
+
+    .learning-calendar-cell {
+        min-height: 65px;
+        padding: 4px;
+    }
+
+    .learning-calendar-day-number {
+        width: 23px;
+        height: 23px;
+        font-size: 11px;
+    }
+
+    .learning-calendar-event.compact {
+        padding: 3px;
+        font-size: 9px;
+    }
+
+    .learning-modal {
+        padding: 17px;
+    }
+
+    .learning-modal-header h3 {
+        font-size: 18px;
+    }
+}
+
+/* Учитываю настройки пользователя, уменьшающего анимацию */
+@media (prefers-reduced-motion: reduce) {
+    .admin-user-learning *,
+    .admin-user-learning *::before,
+    .admin-user-learning *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

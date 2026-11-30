@@ -1,0 +1,52 @@
+
+:root {
+  font-family: 'Nunito', sans-serif;
+  color: #44342d;
+  background: #fff8ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  text-align: left;
+}
+
+/* Единое выравнивание всех элементов интерфейса по левой стороне. */
+#root,
+#root * {
+  text-align: left !important;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Заголовки во всех разделах EduPath имеют единое левое выравнивание. */
+#root h1, #root h2, #root h3, #root h4, #root h5, #root h6 {
+  text-align: left !important;
+}
+
+/* Показываю короткую заглушку, пока загружается раздел сайта. */
+.page-loader {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    color: #6b7280;
+    font-size: 16px;
+}

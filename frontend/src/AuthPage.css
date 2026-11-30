@@ -1,0 +1,375 @@
+
+/* Оформляю страницу авторизации в едином стиле EduPath. */
+.auth-page {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 20px;
+    background:
+            radial-gradient(circle at 15% 15%, #e6efff 0, transparent 32%),
+            radial-gradient(circle at 90% 85%, #ffeadb 0, transparent 30%),
+            #f8f9fc;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+    box-sizing: border-box;
+}
+
+/* Создаю компактную карточку с мягкой тенью. */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-radius: 24px;
+    box-shadow: 0 18px 60px rgb(36 49 78 / 8%);
+}
+
+/* Оформляю логотип и название платформы. */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #24314e;
+    text-decoration: none;
+}
+
+.auth-brand-mark {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    color: #fff;
+    background: #5278db;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.auth-brand strong,
+.auth-brand small {
+    display: block;
+}
+
+.auth-brand strong {
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.auth-brand small {
+    margin-top: 4px;
+    color: #81899b;
+    font-size: 12px;
+}
+
+/* Выделяю заголовок и пояснение формы. */
+.auth-heading {
+    margin: 36px 0 26px;
+}
+
+.auth-eyebrow {
+    color: #6683d6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.auth-heading h1 {
+    margin: 12px 0 8px;
+    color: #25314b;
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: #7b8497;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Выравниваю поля и подписи по единой сетке. */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-form label {
+    margin-top: 6px;
+    color: #3b455b;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.auth-form input,
+.auth-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    color: #29354d;
+    background: #fff;
+    border: 1px solid #dfe3ec;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+}
+
+.auth-form input::placeholder {
+    color: #a0a7b5;
+}
+
+.auth-form input:hover,
+.auth-form select:hover {
+    border-color: #c5cde0;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+    border-color: #6683d6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(102 131 214 / 14%);
+}
+
+/* Объединяю поле пароля и глазик в один элемент. */
+.auth-password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-password-field input {
+    padding-right: 48px;
+}
+
+/* Делаю переключатель пароля ненавязчивым и удобным. */
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    padding: 0;
+    color: #8992a5;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+            color 0.2s ease,
+            background 0.2s ease;
+}
+
+.auth-password-toggle:hover {
+    color: #5278db;
+    background: #f0f4ff;
+}
+
+.auth-password-toggle:focus-visible {
+    outline: 2px solid #6683d6;
+    outline-offset: 1px;
+}
+
+.auth-password-toggle svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.auth-password-hint {
+    margin: -2px 0 2px;
+    color: #81899b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Выделяю основное действие формы. */
+.auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 12px;
+    padding: 12px 18px;
+    color: #fff;
+    background: #5278db;
+    border: 0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+            background 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+    background: #4166c7;
+    box-shadow: 0 6px 16px rgb(82 120 219 / 22%);
+    transform: translateY(-1px);
+}
+
+.auth-submit:focus-visible {
+    outline: 3px solid rgb(102 131 214 / 30%);
+    outline-offset: 3px;
+}
+
+.auth-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.auth-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* Показываю ошибки в отдельном спокойном блоке. */
+.auth-error {
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    color: #a52f38;
+    background: #fff0f0;
+    border: 1px solid #f8d9dc;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Оформляю переход между входом и регистрацией. */
+.auth-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    color: #778095;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-switch button {
+    padding: 0;
+    color: #5278db;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.auth-switch button:hover {
+    color: #3459b5;
+    text-decoration: underline;
+}
+
+.auth-switch button:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid #6683d6;
+    outline-offset: 3px;
+}
+
+/* Оформляю ссылку возврата на главную страницу. */
+.auth-back {
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+    color: #778095;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-back:hover {
+    color: #5278db;
+    text-decoration: underline;
+}
+
+.auth-brand:focus-visible,
+.auth-back:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid #6683d6;
+    outline-offset: 4px;
+}
+
+/* Адаптирую карточку под небольшие экраны. */
+@media (max-width: 520px) {
+    .auth-page {
+        align-items: flex-start;
+        padding: 20px 14px;
+    }
+
+    .auth-card {
+        max-width: 420px;
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .auth-heading {
+        margin-top: 30px;
+    }
+
+    .auth-heading h1 {
+        font-size: 26px;
+    }
+
+    .auth-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Учитываю настройки пользователя, предпочитающего меньше анимации. */
+@media (prefers-reduced-motion: reduce) {
+    .auth-form input,
+    .auth-form select,
+    .auth-password-toggle,
+    .auth-submit,
+    .auth-back {
+        transition: none;
+    }
+}
+
+
+.auth-child-registration-note {
+    margin: 2px 0 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #315b9e;
+    background: #eef5ff;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.auth-child-cancel {
+    display: block;
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 10px;
+    border: 0;
+    color: #5278bd;
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}

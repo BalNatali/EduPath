@@ -1,0 +1,169 @@
+.admin-gamification {
+    display: grid;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid #e7e9f2;
+    border-radius: 18px;
+    background: #fff;
+    color: #252944;
+}
+
+.admin-gamification-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-gamification-heading h3 {
+    margin: 0 0 7px;
+    font-size: 20px;
+}
+
+.admin-gamification-heading p,
+.admin-gamification-action p,
+.admin-gamification-note {
+    margin: 0;
+    color: #777e96;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.admin-gamification-refresh,
+.admin-gamification-action button {
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #5267d8;
+    color: #fff;
+    font-weight: 650;
+}
+
+.admin-gamification-refresh {
+    border: 1px solid #e7e9f2;
+    background: #fff;
+    color: #4053bf;
+}
+
+.admin-gamification button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.admin-gamification-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-gamification-stat {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e7e9f2;
+    border-radius: 14px;
+    background: #f7f8fc;
+}
+
+.admin-gamification-stat span {
+    color: #777e96;
+    font-size: 13px;
+}
+
+.admin-gamification-stat strong {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.admin-gamification-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.admin-gamification-action {
+    display: grid;
+    align-content: space-between;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #e7e9f2;
+    border-radius: 14px;
+}
+
+.admin-gamification-action h4 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+.admin-gamification-action form {
+    display: grid;
+    grid-template-columns: minmax(90px, 120px) 1fr;
+    align-items: end;
+    gap: 10px;
+}
+
+.admin-gamification-action label {
+    grid-column: 1 / -1;
+    color: #777e96;
+    font-size: 13px;
+}
+
+.admin-gamification-action input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #dfe2ee;
+    border-radius: 9px;
+    color: #252944;
+    background: #fff;
+}
+
+.admin-gamification-error,
+.admin-gamification-success {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.admin-gamification-error {
+    background: #fff1f1;
+    color: #b33b49;
+}
+
+.admin-gamification-success {
+    background: #edf9f3;
+    color: #198765;
+}
+
+.admin-gamification-note {
+    padding-top: 4px;
+}
+
+@media (max-width: 760px) {
+    .admin-gamification-stats,
+    .admin-gamification-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-gamification-action form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-gamification {
+        padding: 15px;
+    }
+
+    .admin-gamification-stats,
+    .admin-gamification-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-gamification-heading {
+        flex-direction: column;
+    }
+}

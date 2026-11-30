@@ -1,0 +1,1656 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap');
+
+/* ========================================
+   ПУТЬ ЗНАНИЙ — личный кабинет
+   Единый стиль с публичной главной страницей
+   ======================================== */
+
+.app-shell {
+  --page-bg: #F7FAFF;
+  --surface: #FFFFFF;
+  --surface-soft: #F9FBFF;
+  --text: #202B43;
+  --muted: #66738A;
+  --blue: #3979E8;
+  --blue-hover: #2864CF;
+  --blue-soft: #EDF4FF;
+  --blue-pale: #F5F8FF;
+  --green: #57977B;
+  --green-soft: #EAF5EE;
+  --orange: #E5A04A;
+  --orange-soft: #FFF3DF;
+  --border: #E7EDF5;
+  --shadow: 0 8px 28px rgba(40, 69, 116, 0.055);
+  --shadow-hover: 0 14px 34px rgba(40, 69, 116, 0.10);
+
+  display: flex;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+          radial-gradient(ellipse at 90% 0%, rgba(218, 232, 255, 0.36), transparent 34%),
+          var(--page-bg);
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app-shell *,
+.app-shell *::before,
+.app-shell *::after {
+  box-sizing: border-box;
+}
+
+.app-shell button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell button:focus-visible {
+  outline: 3px solid rgba(57, 121, 232, 0.35);
+  outline-offset: 3px;
+}
+
+.app-shell button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-shell button,
+.app-shell svg,
+.app-shell img {
+  flex-shrink: 0;
+}
+
+.app-shell button svg {
+  display: block;
+}
+
+/* ========================================
+   БОКОВАЯ ПАНЕЛЬ
+   ======================================== */
+
+.app-shell .sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 258px;
+  height: 100vh;
+  min-height: 650px;
+  padding: 27px 17px 19px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.96);
+  border-right: 1px solid var(--border);
+}
+
+.app-shell .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 0 5px;
+  margin: 0 0 42px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+}
+
+.app-shell .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #5795FF, #3471E2);
+  color: #FFFFFF;
+  box-shadow: 0 5px 13px rgba(57, 121, 232, 0.2);
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+
+.app-shell .brand:hover .brand-mark {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.app-shell .brand-mark span {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.app-shell .brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.app-shell .brand-name {
+  color: #202B43;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.app-shell .brand-subtitle {
+  color: #7C8AA1;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.app-shell .sidebar-caption {
+  padding: 0 13px;
+  margin-bottom: 12px;
+  color: #97A3B6;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.app-shell .navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.app-shell .nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #718098;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+}
+
+.app-shell .nav-item:hover {
+  background: #F3F7FF;
+  color: var(--blue);
+}
+
+.app-shell .nav-item:active {
+  transform: scale(0.985);
+}
+
+.app-shell .nav-item.active {
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  font-weight: 900;
+}
+
+.app-shell .nav-item.active::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--blue);
+  content: '';
+}
+
+.app-shell .nav-item.active svg {
+  color: var(--blue);
+}
+
+.app-shell .sidebar-help {
+  padding: 15px 13px;
+  margin-top: auto;
+  border: 1px solid #DDE9FC;
+  border-radius: 18px;
+  background:
+          radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
+          linear-gradient(145deg, #F2F7FF, #EAF2FF);
+}
+
+.app-shell .help-mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  margin-bottom: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.app-shell .help-mascot .corgi {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.app-shell .help-title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.app-shell .sidebar-help p {
+  margin: 6px 0 10px;
+  color: #718098;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.app-shell .help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.app-shell .help-link:hover {
+  color: var(--blue-hover);
+}
+
+.app-shell .settings-link {
+  margin-top: 14px;
+}
+
+.app-shell .sidebar-footer {
+  padding: 19px 9px 0;
+  color: #98A4B6;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   ОСНОВНАЯ ОБЛАСТЬ И ВЕРХНЯЯ ПАНЕЛЬ
+   ======================================== */
+
+.app-shell .main-area {
+  flex: 1;
+  width: calc(100% - 258px);
+  min-width: 0;
+  max-width: 1700px;
+  padding: 27px 36px 24px;
+  margin: 0 auto;
+}
+
+.app-shell .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 27px;
+}
+
+.app-shell .breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8B98AC;
+  font-size: 11px;
+}
+
+.app-shell .breadcrumb-separator {
+  color: #C1CCDB;
+}
+
+.app-shell .breadcrumbs strong {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.app-shell .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.app-shell .icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #FFFFFF;
+  color: #65758E;
+  transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+}
+
+.app-shell .icon-button:hover {
+  transform: translateY(-1px);
+  border-color: #C9DAF7;
+  background: #F8FBFF;
+  color: var(--blue);
+}
+
+.app-shell .notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 50%;
+  background: #F0A44E;
+}
+
+.app-shell .profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+}
+
+.app-shell .profile-button:hover .profile-details strong {
+  color: var(--blue);
+}
+
+.app-shell .avatar {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #E3EDFF, #C7DCFF);
+  color: #2864CF;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 0 0 1px #D9E6FA;
+}
+
+.app-shell .profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-shell .profile-details strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 900;
+  transition: color 0.2s;
+}
+
+.app-shell .profile-details small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app-shell .notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #D7E5FC;
+  border-radius: 13px;
+  background: #F1F6FF;
+  color: #2D5DA8;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 3px 10px rgba(40, 69, 116, 0.025);
+}
+
+.app-shell .notice button {
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 21px;
+}
+
+/* ========================================
+   ПРИВЕТСТВЕННЫЙ БЛОК
+   ======================================== */
+
+.app-shell .welcome-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 260px;
+  padding: 31px 37px;
+  margin-bottom: 23px;
+  overflow: hidden;
+  border: 1px solid #DCE8FB;
+  border-radius: 23px;
+  background:
+          radial-gradient(ellipse at 83% 14%, rgba(255, 255, 255, 0.96), transparent 35%),
+          radial-gradient(ellipse at 5% 100%, rgba(216, 232, 255, 0.6), transparent 40%),
+          linear-gradient(115deg, #F0F6FF 0%, #E9F2FF 52%, #E5EFFF 100%);
+  box-shadow: 0 7px 23px rgba(40, 69, 116, 0.045);
+}
+
+.app-shell .welcome-card::before {
+  position: absolute;
+  top: -110px;
+  right: 17%;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(57, 121, 232, 0.1);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.app-shell .welcome-card::after {
+  position: absolute;
+  right: 3%;
+  bottom: -145px;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(57, 121, 232, 0.12);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.app-shell .welcome-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 510px;
+}
+
+.app-shell .eyebrow,
+.app-shell .section-kicker {
+  display: block;
+  color: #4F80CB;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  line-height: 1.7;
+}
+
+.app-shell .welcome-card h1 {
+  margin: 11px 0 12px;
+  color: #202B43;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 900;
+  letter-spacing: -1.3px;
+  line-height: 1.15;
+}
+
+.app-shell .welcome-card p {
+  max-width: 390px;
+  margin: 0;
+  color: #63748F;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.app-shell .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 18px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4A88F1, #326EDB);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 5px 13px rgba(57, 121, 232, 0.2);
+  transition:
+          background 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+}
+
+.app-shell .primary-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #3979E8, #2864CF);
+  box-shadow: 0 8px 18px rgba(57, 121, 232, 0.26);
+}
+
+.app-shell .primary-button:active {
+  transform: translateY(0);
+}
+
+.app-shell .welcome-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 255px;
+  min-width: 190px;
+  align-self: stretch;
+}
+
+.app-shell .art-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.app-shell .circle-one {
+  width: 205px;
+  height: 205px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.app-shell .circle-two {
+  width: 163px;
+  height: 163px;
+  border: 1px solid rgba(57, 121, 232, 0.22);
+}
+
+.app-shell .welcome-art .corgi {
+  position: relative;
+  z-index: 1;
+  width: 235px;
+  max-width: 100%;
+  height: auto;
+  align-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 9px rgba(40, 69, 116, 0.12));
+}
+
+.app-shell .mascot-note {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: -2px;
+  padding: 10px 13px;
+  border: 1px solid #E2EBFA;
+  border-radius: 12px 12px 12px 4px;
+  background: #FFFFFF;
+  color: #326EDB;
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0 5px 15px rgba(40, 69, 116, 0.07);
+  transform: rotate(2deg);
+}
+
+/* ========================================
+   КАРТОЧКИ СТАТИСТИКИ
+   ======================================== */
+
+.app-shell .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.app-shell .stat-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px 17px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgba(40, 69, 116, 0.025);
+  transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
+}
+
+.app-shell .stat-card:hover {
+  transform: translateY(-2px);
+  border-color: #D5E2F6;
+  box-shadow: var(--shadow);
+}
+
+.app-shell .stat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.app-shell .blue-icon {
+  background: #EAF2FF;
+  color: #3979E8;
+}
+
+.app-shell .orange-icon {
+  background: #FFF3DF;
+  color: #C98935;
+}
+
+.app-shell .green-icon {
+  background: #EAF5EE;
+  color: #57977B;
+}
+
+.app-shell .stat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.app-shell .stat-copy > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app-shell .stat-copy > strong {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.app-shell .stat-copy > strong small {
+  color: #8492A7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.app-shell .stat-copy em {
+  color: #91A0B4;
+  font-size: 9px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ЗАГОЛОВКИ СЕКЦИЙ
+   ======================================== */
+
+.app-shell .section-block {
+  margin-bottom: 35px;
+}
+
+.app-shell .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.app-shell .section-heading h2 {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.55px;
+  line-height: 1.35;
+}
+
+.app-shell .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0 7px 7px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.app-shell .text-button:hover {
+  color: var(--blue-hover);
+}
+
+/* ========================================
+   КАРТОЧКИ КУРСОВ
+   ======================================== */
+
+.app-shell .course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.app-shell .course-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgba(40, 69, 116, 0.025);
+  transition:
+          border-color 0.2s,
+          box-shadow 0.2s,
+          transform 0.2s;
+}
+
+.app-shell .course-card:hover {
+  transform: translateY(-3px);
+  border-color: #CFE0FB;
+  box-shadow: var(--shadow-hover);
+}
+
+.app-shell .course-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-shell .course-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.app-shell .course-symbol.scratch {
+  background: #EAF2FF;
+  color: #3979E8;
+}
+
+.app-shell .course-symbol.english {
+  background: #EAF5EE;
+  color: #4D8967;
+  font-size: 13px;
+}
+
+.app-shell .course-tag {
+  padding: 7px 10px;
+  border: 1px solid #DCE8FB;
+  border-radius: 9px;
+  background: #F4F8FF;
+  color: #4B78BD;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.app-shell .course-card h3 {
+  margin: 19px 0 7px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.35px;
+}
+
+.app-shell .course-description {
+  min-height: 34px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.app-shell .course-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 21px 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app-shell .course-progress-copy strong {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.app-shell .progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #EDF1F7;
+}
+
+.app-shell .progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.app-shell .progress-fill.scratch {
+  background: linear-gradient(90deg, #69A0FF, #3979E8);
+}
+
+.app-shell .progress-fill.english {
+  background: linear-gradient(90deg, #8CC6A0, #57977B);
+}
+
+.app-shell .next-lesson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 17px;
+  margin-top: 20px;
+  border-top: 1px solid #EDF1F7;
+}
+
+.app-shell .next-lesson-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #F0F5FF;
+  color: #4C80D6;
+}
+
+.app-shell .next-lesson-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.app-shell .next-lesson-copy span {
+  color: #8D9BB0;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.75px;
+}
+
+.app-shell .next-lesson-copy strong {
+  overflow: hidden;
+  color: #34425B;
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .round-arrow {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border: 1px solid #DCE7F8;
+  border-radius: 50%;
+  background: #F7FAFF;
+  color: var(--blue);
+  transition:
+          background 0.2s,
+          color 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+}
+
+.app-shell .round-arrow:hover {
+  transform: translateX(2px);
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #FFFFFF;
+}
+
+/* ========================================
+   АКТИВНОСТЬ И ЗАДАНИЯ
+   ======================================== */
+
+.app-shell .lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 17px;
+}
+
+.app-shell .panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgba(40, 69, 116, 0.025);
+}
+
+.app-shell .panel-heading {
+  margin-bottom: 24px;
+}
+
+.app-shell .panel-heading h2 {
+  font-size: 17px;
+}
+
+.app-shell .period-label {
+  padding: 7px 10px;
+  border: 1px solid #E4EBF5;
+  border-radius: 9px;
+  background: #F8FAFE;
+  color: #75849B;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.app-shell .chart {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  height: 153px;
+}
+
+.app-shell .chart-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.app-shell .chart-bar-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 130px;
+  padding: 0 4px;
+  border-bottom: 1px solid #E8EEF7;
+  background: repeating-linear-gradient(
+          to top,
+          transparent 0,
+          transparent 31px,
+          #F1F5FB 32px
+  );
+}
+
+.app-shell .chart-bar {
+  width: min(25px, 75%);
+  min-height: 5px;
+  border-radius: 7px 7px 3px 3px;
+  background: #BFD5FA;
+  transition: height 0.3s ease, background 0.2s ease;
+}
+
+.app-shell .chart-bar.highlighted {
+  background: linear-gradient(180deg, #72A5FF, #3979E8);
+}
+
+.app-shell .chart-column > span {
+  color: #8B99AE;
+  font-size: 9px;
+}
+
+.app-shell .chart-column > span.today-label {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.app-shell .chart-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #8795AA;
+  font-size: 9px;
+}
+
+.app-shell .chart-legend {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+
+.app-shell .task-counter {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.app-shell .task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell .task-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid #EDF1F7;
+  background: transparent;
+  text-align: left;
+  transition: opacity 0.2s;
+}
+
+.app-shell .task-item:first-child {
+  padding-top: 0;
+}
+
+.app-shell .task-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.app-shell .task-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1.5px solid #C9D5E5;
+  border-radius: 8px;
+  color: #FFFFFF;
+  transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+}
+
+.app-shell .task-item:hover .task-check {
+  transform: scale(1.05);
+  border-color: var(--blue);
+}
+
+.app-shell .task-check.checked {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.app-shell .task-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.app-shell .task-content strong {
+  color: #34425B;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.app-shell .task-content small {
+  color: #8C9AB0;
+  font-size: 9px;
+}
+
+.app-shell .task-completed .task-content strong {
+  color: #98A4B5;
+  text-decoration: line-through;
+  text-decoration-color: #C6D0DE;
+}
+
+/* ========================================
+   ИЗОБРАЖЕНИЕ КОРГИ
+   ======================================== */
+
+.app-shell .corgi {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  object-fit: contain;
+}
+
+.app-shell .corgi-small {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* ========================================
+   ВТОРОСТЕПЕННЫЕ СТРАНИЦЫ
+   ======================================== */
+
+.app-shell .placeholder-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.app-shell .placeholder-illustration {
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 195px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid #DCE8FB;
+  border-radius: 30px;
+  background:
+          radial-gradient(circle at 50% 35%, #FFFFFF, transparent 62%),
+          #EDF4FF;
+}
+
+.app-shell .placeholder-illustration .corgi {
+  width: 200px;
+  max-height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 7px rgba(40, 69, 116, 0.09));
+}
+
+.app-shell .placeholder-page h1 {
+  margin: 10px 0;
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.app-shell .placeholder-page > p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.app-shell .placeholder-page .primary-button {
+  margin-top: 24px;
+}
+
+.app-shell .placeholder-course-list {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 420px);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.app-shell .placeholder-course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  text-align: left;
+  transition:
+          border-color 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+}
+
+.app-shell .placeholder-course:hover {
+  transform: translateY(-1px);
+  border-color: #CFE0FB;
+  box-shadow: var(--shadow);
+}
+
+.app-shell .placeholder-course-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.app-shell .placeholder-course-copy strong {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.app-shell .placeholder-course-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app-shell .placeholder-course > svg {
+  color: var(--blue);
+}
+
+/* ========================================
+   ПОДВАЛ
+   ======================================== */
+
+.app-shell .main-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 28px;
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+  color: #8D9BB0;
+  font-size: 9px;
+}
+
+.app-shell .main-footer span:first-child {
+  color: #4D5C74;
+  font-weight: 900;
+}
+
+/* ========================================
+   ПЛАНШЕТЫ
+   ======================================== */
+
+@media (max-width: 1150px) {
+  .app-shell .sidebar {
+    width: 225px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .app-shell .main-area {
+    width: calc(100% - 225px);
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .app-shell .brand {
+    gap: 9px;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  .app-shell .brand-name {
+    font-size: 18px;
+  }
+
+  .app-shell .brand-subtitle {
+    font-size: 8px;
+  }
+
+  .app-shell .welcome-card {
+    padding-right: 24px;
+    padding-left: 27px;
+  }
+
+  .app-shell .welcome-art {
+    width: 205px;
+    min-width: 165px;
+  }
+
+  .app-shell .welcome-art .corgi {
+    width: 195px;
+  }
+
+  .app-shell .stat-card {
+    gap: 9px;
+    padding: 14px 11px;
+  }
+
+  .app-shell .stat-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .app-shell .lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+   ======================================== */
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+
+  .app-shell .sidebar {
+    position: relative;
+    top: auto;
+    z-index: 5;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 14px 14px 10px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  .app-shell .brand {
+    width: fit-content;
+    margin-bottom: 13px;
+  }
+
+  .app-shell .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+  }
+
+  .app-shell .brand-mark span {
+    font-size: 22px;
+  }
+
+  .app-shell .brand-name {
+    font-size: 19px;
+  }
+
+  .app-shell .brand-subtitle {
+    font-size: 9px;
+  }
+
+  .app-shell .sidebar-caption,
+  .app-shell .sidebar-help,
+  .app-shell .sidebar-footer,
+  .app-shell .settings-link {
+    display: none;
+  }
+
+  .app-shell .navigation {
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+  }
+
+  .app-shell .nav-item {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 39px;
+    padding: 9px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .app-shell .nav-item.active::before {
+    top: auto;
+    right: 12px;
+    bottom: 0;
+    left: 12px;
+    width: auto;
+    height: 2px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .app-shell .nav-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .app-shell .main-area {
+    width: 100%;
+    padding: 19px 16px 22px;
+  }
+
+  .app-shell .topbar {
+    margin-bottom: 20px;
+  }
+
+  .app-shell .topbar-actions {
+    gap: 12px;
+  }
+
+  .app-shell .profile-details {
+    display: none;
+  }
+
+  .app-shell .welcome-card {
+    min-height: 215px;
+    padding: 23px 19px;
+    gap: 4px;
+    border-radius: 19px;
+  }
+
+  .app-shell .welcome-card h1 {
+    font-size: clamp(24px, 5vw, 31px);
+  }
+
+  .app-shell .welcome-card p {
+    font-size: 11px;
+  }
+
+  .app-shell .welcome-art {
+    width: 145px;
+    min-width: 115px;
+  }
+
+  .app-shell .welcome-art .corgi {
+    width: 155px;
+  }
+
+  .app-shell .circle-one {
+    width: 135px;
+    height: 135px;
+  }
+
+  .app-shell .circle-two {
+    width: 110px;
+    height: 110px;
+  }
+
+  .app-shell .mascot-note {
+    top: 14px;
+    right: -3px;
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+
+  .app-shell .stats-grid {
+    gap: 9px;
+    margin-bottom: 29px;
+  }
+
+  .app-shell .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .app-shell .stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  .app-shell .stat-copy > span {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .app-shell .stat-copy > strong {
+    font-size: 21px;
+  }
+
+  .app-shell .stat-copy em {
+    display: none;
+  }
+
+  .app-shell .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .app-shell .course-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .app-shell .course-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .app-shell .course-description {
+    min-height: 0;
+  }
+
+  .app-shell .lower-grid {
+    gap: 13px;
+  }
+
+  .app-shell .panel {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .app-shell .panel-heading {
+    margin-bottom: 20px;
+  }
+
+  .app-shell .main-footer {
+    margin-top: 23px;
+  }
+}
+
+/* ========================================
+   УЗКИЕ ТЕЛЕФОНЫ
+   ======================================== */
+
+@media (max-width: 430px) {
+  .app-shell .main-area {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .app-shell .breadcrumbs {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .app-shell .topbar-actions {
+    gap: 9px;
+  }
+
+  .app-shell .icon-button,
+  .app-shell .avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .app-shell .welcome-card {
+    align-items: flex-start;
+    padding: 21px 16px;
+  }
+
+  .app-shell .welcome-copy {
+    max-width: 65%;
+  }
+
+  .app-shell .welcome-card h1 {
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+
+  .app-shell .welcome-card p {
+    font-size: 10px;
+  }
+
+  .app-shell .welcome-art {
+    align-self: center;
+    width: 105px;
+    min-width: 95px;
+  }
+
+  .app-shell .welcome-art .corgi {
+    width: 125px;
+  }
+
+  .app-shell .mascot-note {
+    right: -9px;
+    max-width: 95px;
+    text-align: center;
+  }
+
+  .app-shell .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .app-shell .stat-card {
+    padding: 10px 8px;
+  }
+
+  .app-shell .stat-copy > span {
+    font-size: 8px;
+  }
+
+  .app-shell .stat-copy > strong {
+    font-size: 19px;
+  }
+
+  .app-shell .section-heading {
+    gap: 8px;
+  }
+
+  .app-shell .section-heading h2 {
+    font-size: 16px;
+  }
+
+  .app-shell .text-button {
+    font-size: 10px;
+  }
+
+  .app-shell .course-card {
+    padding: 16px;
+  }
+
+  .app-shell .period-label {
+    font-size: 8px;
+  }
+
+  .app-shell .chart {
+    gap: 6px;
+  }
+
+  .app-shell .chart-bar-area {
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+}
+
+/* ========================================
+   ДОСТУПНОСТЬ
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
